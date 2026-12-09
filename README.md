@@ -1,2 +1,2 @@
-# BioFab_2
+# index.html
 BioFab - синтез пептидов
