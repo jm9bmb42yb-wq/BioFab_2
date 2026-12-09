@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BioFab — синтез пептидов без рутины</title>
+<meta name="claude:search" content="Лендинг BioFab: отечественный модульный синтезатор пептидов для лабораторий вузов и НИИ. Страница в стиле технического паспорта прибора: тёмный первый экран с чертежом, калькулятор времени синтеза, вкладки по типам лабораторий, предложение бесплатного пилота. Маскот Реактик, линия-цепочка из бусин при прокрутке.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0A1A30;--teal:#2CD0B4;--coral:#FF7A59;--paper:#F3F5F7;--ink:#14202E;--head:#0A1A30;--muted:#566677;--line:#CFD8E0;--surface:#fff;--tt:#0E7C6E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1D32;--ink:#E6EDF4;--head:#F1F5F9;--muted:#9FB0C3;--line:#27394F;--surface:#13243B;--tt:#2CD0B4}}
+:root[data-theme="dark"]{--paper:#0E1D32;--ink:#E6EDF4;--head:#F1F5F9;--muted:#9FB0C3;--line:#27394F;--surface:#13243B;--tt:#2CD0B4}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.65 Geologica,system-ui,sans-serif}
+h1,h2,h3{font-weight:300;color:var(--head);line-height:1.08;margin:0;letter-spacing:-.015em}
+h1{font-weight:200;font-size:clamp(2.6rem,6.4vw,5.6rem);color:#fff}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);margin-bottom:.7em;max-width:20ch}
+h3{font-weight:600;font-size:1.05rem;letter-spacing:0}
+p{margin:0 0 1em;max-width:60ch}
+a{color:var(--tt)}
+section{padding:clamp(64px,10vw,128px) clamp(20px,6vw,88px) clamp(64px,10vw,128px) clamp(40px,8vw,120px)}
+.in{max-width:1100px;margin:0 auto}
+.dark{background:var(--deep);color:#C9D6E6}
+.dark h2,.dark h3{color:#fff}
+.btn{display:inline-block;background:var(--coral);color:#14202E;font:600 .98rem Geologica,sans-serif;padding:16px 28px;border-radius:2px;text-decoration:none;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.ghost{background:transparent;border:1px solid currentColor;color:#fff;margin-left:12px}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,6vw,88px) 14px clamp(40px,8vw,120px);padding-top:calc(14px + env(safe-area-inset-top,0px));background:rgba(10,26,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1)}
+nav .logo{font-weight:600;color:#fff;font-size:1.25rem;letter-spacing:.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:16px 0 0 -2px var(--teal),30px 0 0 -3px var(--coral);margin-right:30px}
+nav .links{display:flex;gap:28px;align-items:center}
+nav .links a{color:#C9D6E6;text-decoration:none;font-size:.92rem}
+nav .btn{padding:10px 18px;color:#14202E!important;font-size:.9rem}
+.spine{position:fixed;left:clamp(10px,2.4vw,34px);top:0;bottom:0;width:1px;background:rgba(127,150,175,.35);z-index:10;pointer-events:none}
+.spine::after{content:"";position:absolute;left:0;top:0;width:1px;height:calc(var(--p,0)*100%);background:var(--teal)}
+.spine b{position:absolute;left:-5px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid rgba(127,150,175,.7);transition:background .4s,border-color .4s}
+.spine b.on{background:var(--teal);border-color:var(--teal)}
+.hero{background:var(--deep);padding-top:clamp(40px,7vw,88px)}
+.hero .in{display:grid;grid-template-columns:1.2fr .9fr;gap:48px;align-items:center;min-height:72vh}
+.hero p.lead{color:#B9C9DC;font-size:1.2rem;margin:1.4em 0 2em}
+.bp{position:relative;aspect-ratio:1/1.05;background-image:linear-gradient(rgba(120,160,210,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,210,.14) 1px,transparent 1px);background-size:32px 32px;border:1px solid rgba(120,160,210,.35);display:flex;align-items:center;justify-content:center}
+.mascot{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;position:relative;z-index:2}
+.bubble{background:#fff;color:#14202E;border-radius:2px;padding:10px 14px;font-size:.88rem;max-width:230px;margin-bottom:8px;text-align:left;line-height:1.4}
+.pep{width:min(240px,60%);overflow:visible}
+.co{position:absolute;font-size:.78rem;color:#9DB4CF;line-height:1.3;max-width:120px}
+.co::before{content:"";display:block;height:1px;width:44px;background:var(--teal);margin-bottom:6px}
+.c1{left:5%;top:14%}.c2{right:5%;top:30%;text-align:right}.c2::before{margin-left:auto}.c3{left:5%;bottom:10%}.c4{right:5%;bottom:10%;text-align:right}.c4::before{margin-left:auto}
+.float{animation:float 4s ease-in-out infinite}.blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 90%}
+.wiggle{animation:wig 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.bub{animation:rise 3s ease-in infinite;transform-box:fill-box}.b2{animation-delay:1.4s}
+@keyframes float{50%{transform:translateY(-8px)}}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}@keyframes wig{50%{transform:translateX(6px)}}
+@keyframes rise{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-46px);opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.big{font-weight:200;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.3;color:var(--head);max-width:26ch}
+.tbl{overflow-x:auto;border-top:1px solid var(--head)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:.95rem}
+th,td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--head)}td:first-child{color:var(--muted)}
+.me{background:var(--deep);color:#fff!important}th.me{border-bottom-color:var(--deep)}
+.note{font-size:.86rem;color:var(--muted);margin-top:14px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.calc label{display:flex;justify-content:space-between;margin-bottom:6px;color:#C9D6E6}
+.calc output{color:#fff;font-weight:600}
+.calc input[type=range]{width:100%;accent-color:var(--teal);margin-bottom:26px}
+.res{border:1px solid rgba(120,160,210,.35);padding:28px}
+.res p{margin:0 0 18px;color:#9DB4CF;font-size:.92rem}
+.res b{display:block;font-weight:200;font-size:2.2rem;color:#fff;line-height:1.2}
+.dark .note{color:#8FA3BA}
+.tabs{display:flex;flex-wrap:wrap;gap:28px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.tabs button{font:400 1rem Geologica,sans-serif;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:0 0 14px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--head);border-bottom-color:var(--coral)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:34px;border-top:1px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--teal)}
+.steps li::after{content:counter(s,decimal-leading-zero);position:absolute;top:8px;left:0;font-weight:200;font-size:.95rem;color:var(--muted)}
+.steps li{padding-top:46px}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:32px;border-top:1px solid var(--line);padding:26px 0}
+.row:last-child{border-bottom:1px solid var(--line)}
+.ic{width:28px;height:28px;stroke:var(--tt);fill:none;stroke-width:1.5;display:block;margin-bottom:12px}
+footer p{margin:0 0 .5em;max-width:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--head)}
+.facts div{padding:24px 24px 24px 0;border-right:1px solid var(--line);margin-right:24px}
+.facts div:last-child{border:0;margin:0}
+.facts b{display:block;font-weight:200;font-size:2.4rem;color:var(--head);line-height:1.1;margin-bottom:8px}
+.facts span{font-size:.9rem;color:var(--muted);display:block}
+.vals{columns:2;column-gap:64px;padding:0;margin:0 0 24px;list-style:none;font-weight:200;font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--head)}
+.vals li{padding:10px 0;border-bottom:1px solid var(--line)}
+.offers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(120,160,210,.35);margin:32px 0}
+.offers div{padding:28px 32px 8px 0}.offers div+div{border-left:1px solid rgba(120,160,210,.35);padding-left:32px}
+.final{text-align:center}.final .in{display:flex;flex-direction:column;align-items:center}
+.final .pep{width:160px}.final h2{max-width:22ch;margin-top:20px}
+footer{padding:32px clamp(20px,6vw,88px) 32px clamp(40px,8vw,120px);color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:900px){.spine{display:none}section,nav,footer{padding-left:20px;padding-right:20px}nav .links a:not(.btn){display:none}.hero .in,.two,.calc,.offers,.row{grid-template-columns:1fr;gap:28px}.steps,.facts{grid-template-columns:1fr 1fr}.vals{columns:1}.offers div+div{border:0;padding-left:0}.ghost{margin:12px 0 0}.facts div{border:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="reactik" viewBox="0 0 240 260"><g class="float">
+<line x1="120" y1="34" x2="120" y2="12" stroke="#fff" stroke-width="4"/><circle class="wiggle" cx="120" cy="10" r="9" fill="#FF7A59"/>
+<path d="M95 44H145V98L196 200Q206 228 178 230H62Q34 228 44 200L95 98Z" fill="#fff" fill-opacity=".9" stroke="#9DB4CF" stroke-width="5" stroke-linejoin="round"/>
+<path d="M72 168Q96 156 120 168T168 168L190 204Q198 224 178 224H62Q42 224 50 204Z" fill="#2CD0B4"/>
+<rect x="86" y="34" width="68" height="12" rx="6" fill="#12305A"/>
+<circle class="bub" cx="92" cy="205" r="5" fill="#fff" opacity=".8"/><circle class="bub b2" cx="150" cy="210" r="4" fill="#fff" opacity=".8"/>
+<circle cx="96" cy="188" r="14" fill="#fff"/><circle cx="144" cy="188" r="14" fill="#fff"/>
+<g class="blink"><circle cx="98" cy="190" r="6" fill="#14202E"/><circle cx="146" cy="190" r="6" fill="#14202E"/></g>
+<path d="M108 210Q120 220 132 210" stroke="#14202E" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M46 196Q22 190 20 168" stroke="#9DB4CF" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g class="wave"><path d="M194 196Q222 184 224 152" stroke="#9DB4CF" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="224" cy="148" r="8" fill="#FF7A59"/></g>
+</g></symbol></defs></svg>
+<div class="spine" id="sp" aria-hidden="true"></div>
+
+<nav><a class="logo" href="#top"><i></i>BioFab</a>
+<div class="links"><a href="#compare">Сравнение</a><a href="#calc">Калькулятор</a><a href="#proof">Доказательства</a><a class="btn" href="#offer">Заказать пилот</a></div></nav>
+
+<section class="hero" id="top"><div class="in">
+<div>
+<h1>Синтез пептидов<br>без рутины</h1>
+<p class="lead">Отечественный модульный синтезатор для лабораторий вузов и НИИ. Загрузка от 0,1 г, автоматические циклы, обучение в приложении и сервис в России.</p>
+<a class="btn" href="#offer">Заказать бесплатный пилотный синтез</a><a class="btn ghost" href="#compare">Сравнить с другими способами</a>
+</div>
+<div class="bp">
+<span class="co c1">загрузка реагента от 0,1 г</span><span class="co c2">масса до 15 кг</span><span class="co c3">600 × 400 × 400 мм</span><span class="co c4">потребление до 150 Вт</span>
+<button class="mascot" id="mascot" aria-label="Реактик: нажмите, чтобы он рассказал о BioFab"><span class="bubble" id="say" aria-live="polite">Привет! Я Реактик. Нажмите на меня, расскажу, как работает BioFab.</span><svg class="pep" aria-hidden="true"><use href="#reactik"/></svg></button>
+</div></div></section>
+
+<section id="problem"><div class="in two">
+<div><h2>Учёный должен заниматься наукой, а не стоять у реактора</h2></div>
+<div>
+<p class="big">Один пептид вручную — около десяти циклов по 150 минут. По оценке разработчика, это порядка 25 часов календарного времени.</p>
+<p>Активное участие химика мы замерим на пилотах. Импортные синтезаторы дороги, трудно покупаются и обслуживаются, а минимальная загрузка у них начинается с 5 г реагента. Аминокислоты стоят 3–5 тыс. ₽ за грамм. Заказ у подрядчика занимает 2–3 недели, и последовательность уходит третьим лицам.</p>
+</div></div></section>
+
+<section id="compare" style="padding-top:0"><div class="in">
+<h2>Чем BioFab отличается</h2>
+<div class="tbl"><table>
+<thead><tr><th></th><th>Ручной синтез</th><th>Импортный синтезатор</th><th>Заказ у подрядчика</th><th class="me">BioFab</th></tr></thead>
+<tbody>
+<tr><td>Время химика</td><td>Присутствие на всех циклах</td><td>Автоматизировано</td><td>Не требуется</td><td class="me">Автоматические циклы; цель пилота: время оператора ниже в 10 раз</td></tr>
+<tr><td>Минимальная загрузка</td><td>Любая, ≈30% потерь реагента</td><td>Часто от 5 г реагента</td><td>От 5 мг до 10 г, по подрядчику</td><td class="me">От 0,1 г реагента</td></tr>
+<tr><td>Срок</td><td>Дни работы</td><td>По графику прибора</td><td>2–3 недели</td><td class="me">У вас в лаборатории</td></tr>
+<tr><td>Ваши последовательности</td><td>В лаборатории</td><td>В лаборатории</td><td>Передаются подрядчику</td><td class="me">Остаются в лаборатории</td></tr>
+<tr><td>Обучение и сервис</td><td>Наставник</td><td>Через посредников</td><td>Не нужны</td><td class="me">Обучение в приложении, сервис в России</td></tr>
+</tbody></table></div>
+<p class="note">Цифры по BioFab — данные команды разработки; независимые пилоты ещё впереди. Для редких разовых задач заказ у подрядчика может быть выгоднее: BioFab рассчитан на лаборатории с регулярным собственным синтезом.</p>
+</div></section>
+
+<section class="dark" id="calc"><div class="in">
+<h2>Посчитайте время для своей лаборатории</h2>
+<div class="calc">
+<div>
+<label for="nS">Синтезов в месяц<output id="oN"></output></label><input id="nS" type="range" min="1" max="20" value="4">
+<label for="nC">Циклов на один пептид<output id="oC"></output></label><input id="nC" type="range" min="3" max="20" value="10">
+<label for="nR">Условная ставка, ₽ в час<output id="oR"></output></label><input id="nR" type="range" min="1000" max="6000" step="500" value="3000">
+</div>
+<div class="res" aria-live="polite">
+<p>Ручной синтез, календарное время в месяц<b id="rM"></b></p>
+<p>Время оператора, если цель пилота подтвердится (в 10 раз меньше)<b id="rB"></b></p>
+<p>Условная разница при полной занятости<b id="rS"></b></p>
+<a class="btn" id="calcCta" href="https://t.me/sea222777">Отправить расчёт и заказать пилот</a>
+<p class="note" style="margin-top:18px">Сценарная оценка: цикл ≈ 2,5 часа по данным разработчика, 10-кратное сокращение — гипотеза. Активное время химика замерим на пилоте.</p>
+</div></div></div></section>
+
+<section id="segments"><div class="in">
+<h2>BioFab для вашей задачи</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="0">Научные лаборатории</button>
+<button role="tab" aria-selected="false" data-t="1">Учебные лаборатории</button>
+<button role="tab" aria-selected="false" data-t="2">R&amp;D компаний</button>
+</div>
+<div role="tabpanel"><p class="big" id="tabText"></p><a class="btn" id="tabCta" href="https://t.me/sea222777"></a></div>
+</div></section>
+
+<section class="dark" id="how"><div class="in">
+<h2>Как проходит синтез</h2>
+<ol class="steps">
+<li><h3>Выберите протокол</h3><p>Протокол и последовательность задаются в приложении.</p></li>
+<li><h3>Загрузите реагенты</h3><p>RFID-метки контролируют, какие реагенты установлены.</p></li>
+<li><h3>Запустите синтез</h3><p>Дозирование и циклы идут автоматически, следить можно со смартфона.</p></li>
+<li><h3>Заберите результат</h3><p>Отчёт по синтезу: время, расход, выход.</p></li>
+</ol></div></section>
+
+<section><div class="in">
+<h2>Из чего состоит комплекс</h2>
+<div class="row"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>Сменный микрореактор</h3><p>Химически стойкий, напечатан на 3D-принтере, покрыт фторопластом. Позволяет работать с загрузкой от 0,1 г.</p></div>
+<div class="row"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Точное дозирование</h3><p>Перистальтические насосы и шприцевые дозаторы без лишних потерь реагента.</p></div>
+<div class="row"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Приложение</h3><p>Удалённый мониторинг и пошаговые обучающие модули. Практику они не заменяют, а готовят к ней.</p></div>
+<div class="row"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>Модульность</h3><p>Функции наращиваются по мере роста лаборатории. Компактный корпус для лабораторного стола.</p></div>
+</div></section>
+
+<section id="proof" style="padding-top:0"><div class="in">
+<h2>Что уже подтверждено</h2>
+<div class="facts">
+<div><b>Дипептид</b><span>Пилотный синтез в НМИЦ им. В.А. Алмазова, подтверждён масс-спектрометрией и ТСХ</span></div>
+<div><b>до 97%</b><span>за один цикл конденсации (данные команды)</span></div>
+<div><b>УГТ 5</b><span>Функциональный прототип и собственное ПО</span></div>
+<div><b>9</b><span>публикаций у разработчика</span></div>
+</div>
+<p class="note" style="margin-top:20px">Партнёры проекта: НМИЦ им. В.А. Алмазова и СПбГЭТУ «ЛЭТИ». Отзывы и результаты независимых пилотов появятся здесь после испытаний.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+<h2>Во что мы верим и что это значит для вас</h2>
+<div class="row"><h3>Доступность</h3><p>Загрузка от 0,1 г и сервис в России: прибор по силам лаборатории с грантовым бюджетом.</p></div>
+<div class="row"><h3>Точность</h3><p>Воспроизводимый результат важнее красивых слов: по каждому синтезу приложение показывает время, расход и выход.</p></div>
+<div class="row"><h3>Открытость знаниям</h3><p>Обучающие модули и протоколы помогают новичку освоить прибор, а не закрыты за платным курсом.</p></div>
+<div class="row"><h3>Партнёрство с учёными</h3><p>Лаборатории-партнёры вместе с нами доводят протоколы и модули, поэтому прибор растёт вместе с вашей работой.</p></div>
+<div class="row"><h3>Инженерная честность</h3><p>Мы показываем и сильные стороны, и то, что ещё проверяем на пилотах. Ваши последовательности остаются в вашей лаборатории.</p></div>
+</div></section>
+
+<section id="order" style="padding-top:0"><div class="in">
+<h2>Как заказать</h2>
+<ol class="steps">
+<li><h3>Оставьте заявку</h3><p>Напишите в Telegram или на почту: какой пептид нужен и как вы синтезируете сейчас.</p></li>
+<li><h3>Согласуем протокол</h3><p>Определим массу образца, критерии приёмки и ответственного в лаборатории.</p></li>
+<li><h3>Пилотный синтез</h3><p>Сравним время химика, расход реагентов и результат с вашим способом.</p></li>
+<li><h3>Предложение и закупка</h3><p>Подготовим КП, спецификацию и документы для закупки по 44-ФЗ и 223-ФЗ. Возможен лизинг.</p></li>
+</ol></div></section>
+
+<section class="dark" id="offer"><div class="in">
+<h2>Проверим на вашем протоколе</h2>
+<p>Расскажите, какой пептид вам нужен. Мы проведём пилотный синтез и сравним время химика, расход реагентов и результат с вашим текущим способом.</p>
+<div class="offers">
+<div><h3>Бесплатный пилотный синтез</h3><p>Для лабораторий вузов и НИИ с регулярным собственным синтезом.</p></div>
+<div><h3>Учебный практикум под ключ</h3><p>Прибор, обучающие модули и методички для кафедр.</p></div>
+</div>
+<p>Ориентир по условиям: комплекс от 3 млн ₽ (продажа или лизинг) и подписка на ПО и сервис 80–150 тыс. ₽ в месяц.</p>
+<a class="btn" href="https://t.me/sea222777">Написать в Telegram</a><a class="btn ghost" href="mailto:sea222777@yandex.ru?subject=Пилотный синтез BioFab">Написать на почту</a>
+</div></section>
+
+<section class="final"><div class="in">
+<svg class="pep" role="img" aria-label="Реактик машет рукой"><use href="#reactik"/></svg>
+<h2>Последовательность за вами.<br>Цепочка за BioFab.</h2>
+<a class="btn" href="#offer">Заказать бесплатный пилотный синтез</a>
+</div></section>
+<footer><p><b>Контакты.</b> Евгений Смирнов, CEO и разработчик аппарата · Telegram <a href="https://t.me/sea222777">@sea222777</a> · <a href="mailto:sea222777@yandex.ru">sea222777@yandex.ru</a></p><p>BioFab · Санкт-Петербург · разработка СПбГЭТУ «ЛЭТИ» и НМИЦ им. В.А. Алмазова · учебный проект группы М-2545, СПбГЭУ</p></footer>
+
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('ru-RU');
+const sp=$('sp');for(let k=0;k<8;k++){const b=document.createElement('b');b.style.top=((k+.5)/8*100)+'%';sp.appendChild(b)}
+const bs=[...sp.children];function scr(){const p=scrollY/((document.documentElement.scrollHeight-innerHeight)||1);sp.style.setProperty('--p',p);bs.forEach((b,k)=>b.classList.toggle('on',p>(k+.5)/8))}
+addEventListener('scroll',scr,{passive:true});scr();
+const tips=['Привет! Я Реактик. Нажмите на меня, расскажу, как работает BioFab.','Один цикл конденсации, по оценке разработчика, занимает около 2,5 часа. Десять циклов — около 25.','Загрузка от 0,1 г: реагента нужно меньше, чем в приборах от 5 г.','Следить за синтезом можно со смартфона, пока вы заняты анализом.','Посчитайте время в калькуляторе ниже, а я посижу в колбе.'];
+let ti=0;$('mascot').addEventListener('click',()=>{ti=(ti+1)%tips.length;$('say').textContent=tips[ti]});
+function calc(){const n=+$('nS').value,c=+$('nC').value,r=+$('nR').value,h=n*c*2.5;
+$('oN').textContent=n;$('oC').textContent=c;$('oR').textContent=fmt(r);
+$('rM').textContent=fmt(h)+' ч';$('rB').textContent=fmt(h/10)+' ч';$('rS').textContent=fmt(h*.9*r)+' ₽/мес';
+$('calcCta').href='https://t.me/sea222777?text='+encodeURIComponent('Здравствуйте! Хочу пилот BioFab. Синтезов в месяц: '+n+', циклов на пептид: '+c+'. Ручное время по сценарию: '+fmt(h)+' ч в месяц.')}
+['nS','nC','nR'].forEach(i=>$(i).addEventListener('input',calc));calc();
+const segs=[['Регулярно синтезируете серии пептидов? BioFab берёт на себя циклы, а вы занимаетесь анализом. Загрузка от 0,1 г помогает уложиться в бюджет гранта.','Заказать пилот на вашем протоколе','Здравствуйте! Хочу пилотный синтез BioFab на протоколе нашей лаборатории.'],
+['Практикум по синтезу с пошаговыми модулями в приложении: студент готовится по инструкциям, затем работает на приборе под присмотром преподавателя. Срок подготовки проверим вместе с вашей кафедрой.','Обсудить учебный пилот','Здравствуйте! Интересует учебный пилот BioFab для практикума.'],
+['Образцы пептидов у себя за дни вместо 2–3 недель у подрядчика, последовательности остаются внутри компании. Для этого сегмента нужны независимые данные по воспроизводимости, поэтому начинаем с пилота.','Записаться на демонстрацию','Здравствуйте! Хочу записаться на демонстрацию BioFab для R&D-команды.']];
+function tab(i){document.querySelectorAll('.tabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('tabText').textContent=segs[i][0];$('tabCta').textContent=segs[i][1];$('tabCta').href='https://t.me/sea222777?text='+encodeURIComponent(segs[i][2])}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(+b.dataset.t)));tab(0);
+</script>
+</body>
+</html>
